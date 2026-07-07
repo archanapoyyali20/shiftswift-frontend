@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - ShiftSwift</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="register.css">
+</head>
+<body>
+    <div class="auth-container">
+        <div class="card register-card">
+            <h2 class="auth-title"> Create Account</h2>
+            <p class="auth-subtitle">Join ShiftSwift management system</p>
+            
+            <div id="alert-container"></div>
+            
+            <form id="register-form">
+                <div class="form-row">
+                    <div class="form-group col">
+                        <label for="username">Username</label>
+                        <input type="text" id="username" class="form-control" placeholder="Enter username (min 3 chars)" minlength="3" maxlength="30" required>
+                    </div>
+                    <div class="form-group col">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" class="form-control" placeholder="Strong password (8+ chars)" required>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group col">
+                        <label for="fullname">Full Name</label>
+                        <input type="text" id="fullname" class="form-control" placeholder="Enter full name" required>
+                    </div>
+                    <div class="form-group col">
+                        <label for="role">Role</label>
+                        <select id="role" class="form-control" required>
+                            <option value="EMPLOYEE">Employee</option>
+                            <option value="MANAGER">Manager</option>
+                            <option value="ADMIN">Administrator</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group col">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" class="form-control" placeholder="e.g. john@example.com" required>
+                    </div>
+                    <div class="form-group col">
+                        <label for="phone">Phone Number (10 digits)</label>
+                        <input type="tel" id="phone" class="form-control" placeholder="e.g. 9876543210" pattern="^[0-9]{10}$" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="departmentId">Department ID</label>
+                    <input type="number" id="departmentId" class="form-control" placeholder="Department ID (e.g. 1)" min="1" required>
+                    <small class="form-text text-muted">Note: Ensure this ID matches an existing department in the system.</small>
+                </div>
+                
+                <button type="submit" class="btn btn-primary btn-block">Register Account</button>
+            </form>
+            
+            <div class="auth-footer">
+                Already have an account? <a href="index.html">Sign in here</a>
+            </div>
+        </div>
+    </div>
+    
+    <script src="auth.js"></script>
+    <script src="api.js"></script>
+    <script src="register.js"></script>
+</body>
+</html>

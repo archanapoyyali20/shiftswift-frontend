@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - ShiftSwift</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation Container loaded dynamically via auth.js -->
+        <div id="sidebar-container" class="sidebar"></div>
+        
+        <div class="main-content">
+            <div class="top-bar">
+                <h2>Dashboard Overview</h2>
+                <div class="user-info">
+                    <span id="user-fullname" style="font-weight: 600;">Loading...</span>
+                    <span id="user-role" class="role-badge">ROLE</span>
+                </div>
+            </div>
+            
+            <div id="alert-container"></div>
+            
+            <!-- Dashboard Stats Row -->
+            <div class="stats-row">
+                <div class="stat-card">
+    
+                    <div class="stat-info">
+                        <span class="stat-label">Departments</span>
+                        <h3 id="stat-departments">-</h3>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    
+                    <div class="stat-info">
+                        <span class="stat-label">Total Shifts</span>
+                        <h3 id="stat-shifts">-</h3>
+                    </div>
+                </div>
+                <div class="stat-card">
+                   
+                    <div class="stat-info">
+                        <span class="stat-label">Shift Assignments</span>
+                        <h3 id="stat-assignments">-</h3>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    
+                    <div class="stat-info">
+                        <span class="stat-label">Leave Requests</span>
+                        <h3 id="stat-leaves">-</h3>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Main Grid Area -->
+            <div class="dashboard-grid">
+                <!-- Welcome Section -->
+                <div class="card welcome-card">
+                    <h3 class="card-title">Welcome back to ShiftSwift!</h3>
+                    <p>Use the side navigation menu to schedule shifts, record your daily check-in attendance, or request leave absences. The dashboard serves as a directory hub containing live statistics fetched straight from the Spring Boot server database.</p>
+                </div>
+                
+                <!-- Quick Actions Section -->
+                <div class="card actions-card">
+                    <h3 class="card-title">Quick Actions</h3>
+                    <div class="action-buttons">
+                        <a href="attendance.html" class="action-btn">
+                            
+                            <span>Check-In / Out</span>
+                        </a>
+                        <a href="leaves.html" class="action-btn">
+                           
+                            <span>Request Leave</span>
+                        </a>
+                        <a href="departments.html" class="action-btn">
+                            
+                            <span>View Departments</span>
+                        </a>
+                        <span id="admin-actions-placeholder"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="auth.js"></script>
+    <script src="api.js"></script>
+    <script src="dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+/* Departments Page Styles */
+
+.card-header-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.actions-column {
+    width: 180px;
+    text-align: right !important;
+}
+
+.table-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+#dept-description {
+    resize: vertical;
+}

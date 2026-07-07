@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendance - ShiftSwift</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="attendance.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation Container loaded dynamically via auth.js -->
+        <div id="sidebar-container" class="sidebar"></div>
+        
+        <div class="main-content">
+            <div class="top-bar">
+                <h2> Attendance Tracking</h2>
+                <div class="user-info">
+                    <span id="user-fullname" style="font-weight: 600;">Loading...</span>
+                    <span id="user-role" class="role-badge">ROLE</span>
+                </div>
+            </div>
+            
+            <div id="alert-container"></div>
+            
+            <div class="attendance-grid">
+                <!-- Log Attendance Form Card -->
+                <div class="card">
+                    <h3 class="card-title"> Log Attendance Entry</h3>
+                    <form id="attendance-form">
+                        <input type="hidden" id="attendance-id">
+                        
+                        <div class="form-group" id="emp-id-group">
+                            <label for="att-employee-id">Employee ID</label>
+                            <input type="number" id="att-employee-id" class="form-control" min="1" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="att-shift-id">Shift ID</label>
+                            <input type="number" id="att-shift-id" class="form-control" placeholder="Enter assigned shift ID" min="1" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="att-checkin">Check-in Time</label>
+                            <input type="datetime-local" id="att-checkin" class="form-control" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="att-checkout">Check-out Time</label>
+                            <input type="datetime-local" id="att-checkout" class="form-control" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="att-hours">Calculated Work Hours (Double)</label>
+                            <input type="number" id="att-hours" class="form-control" step="0.1" placeholder="e.g. 8.0" min="0" required>
+                        </div>
+                        
+                        <div style="display: flex; gap: 10px;">
+                            <button type="submit" class="btn btn-primary" id="att-submit-btn">Save Entry</button>
+                            <button type="button" class="btn btn-secondary" id="att-cancel-btn" style="display: none;">Cancel Edit</button>
+                        </div>
+                    </form>
+                </div>
+                
+                <!-- Attendance History Logs -->
+                <div class="card">
+                    <h3 class="card-title"> Attendance History Logs</h3>
+                    <div class="table-responsive">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Log ID</th>
+                                    <th>Emp ID</th>
+                                    <th>Shift ID</th>
+                                    <th>Check In</th>
+                                    <th>Check Out</th>
+                                    <th>Hours</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="attendance-tbody">
+                                <tr>
+                                    <td colspan="7" style="text-align: center; color: var(--text-muted);">Loading logs...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="auth.js"></script>
+    <script src="api.js"></script>
+    <script src="attendance.js"></script>
+</body>
+</html>

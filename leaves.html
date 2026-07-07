@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leave Requests - ShiftSwift</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="leaves.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation Container loaded dynamically via auth.js -->
+        <div id="sidebar-container" class="sidebar"></div>
+        
+        <div class="main-content">
+            <div class="top-bar">
+                <h2> Leave Requests Panel</h2>
+                <div class="user-info">
+                    <span id="user-fullname" style="font-weight: 600;">Loading...</span>
+                    <span id="user-role" class="role-badge">ROLE</span>
+                </div>
+            </div>
+            
+            <div id="alert-container"></div>
+            
+            <div class="leaves-grid">
+                <!-- Submit Request Card -->
+                <div class="card">
+                    <h3 class="card-title" id="form-title">Request Time Off</h3>
+                    <form id="leave-form">
+                        <input type="hidden" id="leave-id">
+                        
+                        <div class="form-group">
+                            <label for="leave-emp-id">Employee ID</label>
+                            <input type="number" id="leave-emp-id" class="form-control" placeholder="Enter your ID" min="1" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="leave-reason">Reason for Absence</label>
+                            <input type="text" id="leave-reason" class="form-control" placeholder="e.g. Medical appointment, family trip" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="leave-start-date">Start Date</label>
+                            <input type="date" id="leave-start-date" class="form-control" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="leave-end-date">End Date</label>
+                            <input type="date" id="leave-end-date" class="form-control" required>
+                        </div>
+                        
+                        <div class="form-group" id="status-group" style="display: none;">
+                            <label for="leave-status">Absence Status</label>
+                            <select id="leave-status" class="form-control">
+                                <option value="PENDING">PENDING</option>
+                                <option value="APPROVED">APPROVED</option>
+                                <option value="REJECTED">REJECTED</option>
+                            </select>
+                        </div>
+                        
+                        <div style="display: flex; gap: 10px;">
+                            <button type="submit" class="btn btn-primary" id="leave-submit-btn">Submit Request</button>
+                            <button type="button" class="btn btn-secondary" id="leave-cancel-btn" style="display: none;">Cancel</button>
+                        </div>
+                    </form>
+                </div>
+                
+                <!-- Request Registry Table -->
+                <div class="card">
+                    <h3 class="card-title"> Absence Registry Logs</h3>
+                    <div class="table-responsive">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Emp ID</th>
+                                    <th>Reason</th>
+                                    <th>Duration</th>
+                                    <th>Status</th>
+                                    <th class="actions-column">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="leaves-tbody">
+                                <tr>
+                                    <td colspan="6" style="text-align: center; color: var(--text-muted);">Loading leaves...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="auth.js"></script>
+    <script src="api.js"></script>
+    <script src="leaves.js"></script>
+</body>
+</html>

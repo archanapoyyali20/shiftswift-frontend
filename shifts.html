@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shifts & Assignments - ShiftSwift</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="shifts.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation Container loaded dynamically via auth.js -->
+        <div id="sidebar-container" class="sidebar"></div>
+        
+        <div class="main-content">
+            <div class="top-bar">
+                <h2> Shift & Assignment Planner</h2>
+                <div class="user-info">
+                    <span id="user-fullname" style="font-weight: 600;">Loading...</span>
+                    <span id="user-role" class="role-badge">ROLE</span>
+                </div>
+            </div>
+            
+            <div id="alert-container"></div>
+            
+            <!-- Section tabs to switch between Shifts management and Assignments -->
+            <div class="tabs-header">
+                <button class="tab-btn active" id="tab-shifts-btn">Shifts Directory</button>
+                <button class="tab-btn" id="tab-assignments-btn">Shift Assignments</button>
+            </div>
+            
+            <!-- Tab 1: Shifts Directory -->
+            <div id="tab-shifts-content" class="tab-content active">
+                <div class="card">
+                    <div class="card-header-actions">
+                        <h3 class="card-title" style="margin: 0;">Planned Shifts</h3>
+                        <button id="add-shift-btn" class="btn btn-primary"> Create Shift</button>
+                    </div>
+                    
+                    <div class="table-responsive" style="margin-top: 20px;">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Shift Name</th>
+                                    <th>Date</th>
+                                    <th>Start Time</th>
+                                    <th>End Time</th>
+                                    <th>Dept ID</th>
+                                    <th class="actions-column">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="shifts-tbody">
+                                <tr>
+                                    <td colspan="7" style="text-align: center; color: var(--text-muted);">Loading shifts...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Tab 2: Shift Assignments -->
+            <div id="tab-assignments-content" class="tab-content">
+                <div class="card">
+                    <div class="card-header-actions" style="margin-bottom: 20px;">
+                        <h3 class="card-title" style="margin: 0;">Assigned Shift Tasks</h3>
+                        <div style="display: flex; gap: 15px;">
+                            <select id="assignment-status-filter" class="form-control" style="width: 180px;">
+                                <option value="">Show All Statuses</option>
+                                <option value="ASSIGNED">ASSIGNED</option>
+                                <option value="COMPLETED">COMPLETED</option>
+                                <option value="SWAPPED">SWAPPED</option>
+                            </select>
+                            <button id="add-assignment-btn" class="btn btn-primary"> Assign Employee</button>
+                        </div>
+                    </div>
+                    
+                    <div class="table-responsive">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Assignment ID</th>
+                                    <th>Employee ID</th>
+                                    <th>Shift ID</th>
+                                    <th>Status</th>
+                                    <th class="actions-column">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="assignments-tbody">
+                                <tr>
+                                    <td colspan="5" style="text-align: center; color: var(--text-muted);">Loading assignments...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Shift Modal -->
+    <div id="shift-modal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" id="shift-modal-close-btn">&times;</button>
+            <h3 id="shift-modal-title" class="card-title">Create Shift</h3>
+            <form id="shift-form">
+                <input type="hidden" id="shift-id">
+                <div class="form-group">
+                    <label for="shift-name">Shift Name</label>
+                    <input type="text" id="shift-name" class="form-control" placeholder="e.g. Morning Shift" required>
+                </div>
+                <div class="form-group">
+                    <label for="shift-date">Date</label>
+                    <input type="date" id="shift-date" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="shift-start-time">Start Time</label>
+                    <input type="time" id="shift-start-time" class="form-control" step="1" required>
+                </div>
+                <div class="form-group">
+                    <label for="shift-end-time">End Time</label>
+                    <input type="time" id="shift-end-time" class="form-control" step="1" required>
+                </div>
+                <div class="form-group">
+                    <label for="shift-dept-id">Department ID</label>
+                    <input type="number" id="shift-dept-id" class="form-control" min="1" required>
+                </div>
+                <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px;">
+                    <button type="button" class="btn btn-secondary" id="shift-modal-cancel-btn">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Assignment Modal -->
+    <div id="assignment-modal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" id="assignment-modal-close-btn">&times;</button>
+            <h3 id="assignment-modal-title" class="card-title">Assign Shift</h3>
+            <form id="assignment-form">
+                <input type="hidden" id="assignment-id">
+                <div class="form-group" id="assign-employee-group">
+                    <label for="assign-employee-id">Employee (User) ID</label>
+                    <input type="number" id="assign-employee-id" class="form-control" min="1" required>
+                </div>
+                <div class="form-group" id="assign-shift-group">
+                    <label for="assign-shift-id">Shift ID</label>
+                    <input type="number" id="assign-shift-id" class="form-control" min="1" required>
+                </div>
+                <div class="form-group">
+                    <label for="assign-status">Assignment Status</label>
+                    <select id="assign-status" class="form-control" required>
+                        <option value="ASSIGNED">ASSIGNED</option>
+                        <option value="COMPLETED">COMPLETED</option>
+                        <option value="SWAPPED">SWAPPED</option>
+                    </select>
+                </div>
+                <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px;">
+                    <button type="button" class="btn btn-secondary" id="assignment-modal-cancel-btn">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <script src="auth.js"></script>
+    <script src="api.js"></script>
+    <script src="shifts.js"></script>
+</body>
+</html>

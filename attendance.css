@@ -1,0 +1,13 @@
+/* Attendance CSS Split Page */
+
+.attendance-grid {
+    display: grid;
+    grid-template-columns: 2fr 3fr;
+    gap: 25px;
+}
+
+@media (max-width: 900px) {
+    .attendance-grid {
+        grid-template-columns: 1fr;
+    }
+}
